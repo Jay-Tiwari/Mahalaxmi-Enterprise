@@ -32,6 +32,12 @@ export const BUSINESS_INFO = {
     'https://www.google.com/maps/search/?api=1&query=Ankush+Bungalow+Bhalchandra+Patil+Chawl+Vartak+Galli+Penkar+Pada+Opp+Shrushti+Gate+Mira+Road+East+Thane+401107',
   mapEmbedSrc:
     'https://maps.google.com/maps?q=Gaurav+Galaxy+Phase+1+Opp+Amber+Plaza+Party+Hall+Mira+Road+East+Thane+401107&t=&z=16&ie=UTF8&iwloc=&output=embed',
+  godownMapEmbedSrc:
+    'https://maps.google.com/maps?q=Ankush+Bungalow+Bhalchandra+Patil+Chawl+Vartak+Galli+Penkar+Pada+Opp+Shrushti+Gate+Mira+Road+East+Thane+401107&t=&z=16&ie=UTF8&iwloc=&output=embed',
+  timings: {
+    weekdays: 'Mon – Sat: 10:00 AM – 8:00 PM',
+    sunday: 'Sunday: 12:00 PM – 6:00 PM',
+  },
   serviceAreas: ['Mira Road', 'Bhayandar', 'Dahisar', 'Kashimira', 'Thane'],
 }
 

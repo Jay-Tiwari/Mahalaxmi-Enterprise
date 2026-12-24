@@ -87,6 +87,9 @@ export default function Footer() {
                   {BUSINESS_INFO.website}
                 </a>
               </p>
+              <p className="pt-1 text-xs text-slate-300">
+                {BUSINESS_INFO.timings.weekdays} · {BUSINESS_INFO.timings.sunday}
+              </p>
             </div>
           </div>
         </div>

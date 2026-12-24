@@ -28,6 +28,28 @@ export default function ContactSection({ selectedService }) {
   })
   const [submitted, setSubmitted] = useState(false)
   const [mapLoaded, setMapLoaded] = useState(false)
+  const [activeLocation, setActiveLocation] = useState('office')
+
+  const currentMap =
+    activeLocation === 'office'
+      ? {
+          label: 'Office',
+          heading: 'Gaurav Galaxy, Phase-1, Mira Road (E)',
+          line1: 'Shop No. 2, Gaurav Galaxy, Phase-1, Opp. Amber Plaza Party Hall',
+          line2: 'Near Vijay Park, Mira Road (E), Thane - 401107',
+          embedSrc: BUSINESS_INFO.mapEmbedSrc,
+          directionsHref: BUSINESS_INFO.directionsHref,
+          iframeTitle: 'Mahalaxmi Enterprises Office Location Map',
+        }
+      : {
+          label: 'Godown',
+          heading: 'Penkar Pada, Opp. Shrushti Gate, Mira Road (E)',
+          line1: 'Gala No. 1, Ankush Bungalow, Bhalchandra Patil Chawl, Vartak Galli',
+          line2: 'Penkar Pada, Opp. Shrushti Gate, Mira Road (E), Thane - 401107',
+          embedSrc: BUSINESS_INFO.godownMapEmbedSrc,
+          directionsHref: BUSINESS_INFO.godownDirectionsHref,
+          iframeTitle: 'Mahalaxmi Enterprises Godown Location Map',
+        }
 
   useEffect(() => {
     if (selectedService) {
@@ -206,12 +228,13 @@ export default function ContactSection({ selectedService }) {
                   </div>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.1em] text-slate-300">
-                      Support &amp; Service Areas
+                      Office Timings &amp; Service Areas
                     </p>
-                    <p className="mt-1 text-xs text-slate-200">
-                      Call to confirm shop timings · On-site visits available
+                    <p className="mt-1 text-sm font-semibold text-white">
+                      {BUSINESS_INFO.timings.weekdays}
                     </p>
-                    <div className="mt-2 flex flex-wrap gap-1.5">
+                    <p className="text-xs text-slate-200">{BUSINESS_INFO.timings.sunday}</p>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
                       {BUSINESS_INFO.serviceAreas.map((area) => (
                         <span
                           key={area}
@@ -395,15 +418,47 @@ export default function ContactSection({ selectedService }) {
           </Reveal>
         </div>
 
-        {/* Click-to-Load Google Map Facade (keeps initial page fast & zero third-party TBT) */}
+        {/* Click-to-Load Google Map Facade with Office | Godown Toggle */}
         <Reveal className="mt-10 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] px-5 py-3.5">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#1A2B5F]">
-              <MapPin className="h-4 w-4 text-[#C82333]" />
-              Find Us at Gaurav Galaxy, Phase-1, Mira Road (E)
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] px-5 py-3.5">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="inline-flex rounded-full bg-[#E2E8F0]/70 p-1" role="tablist" aria-label="Choose location">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeLocation === 'office'}
+                  onClick={() => setActiveLocation('office')}
+                  className={`cursor-pointer rounded-full px-4 py-1 text-xs font-bold transition-colors ${
+                    activeLocation === 'office'
+                      ? 'bg-[#1A2B5F] text-white shadow-sm'
+                      : 'text-[#334155] hover:text-[#1A2B5F]'
+                  }`}
+                >
+                  Office
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeLocation === 'godown'}
+                  onClick={() => setActiveLocation('godown')}
+                  className={`cursor-pointer rounded-full px-4 py-1 text-xs font-bold transition-colors ${
+                    activeLocation === 'godown'
+                      ? 'bg-[#1A2B5F] text-white shadow-sm'
+                      : 'text-[#334155] hover:text-[#1A2B5F]'
+                  }`}
+                >
+                  Godown
+                </button>
+              </div>
+
+              <div className="flex items-center gap-1.5 text-sm font-bold text-[#1A2B5F]">
+                <MapPin className="h-4 w-4 shrink-0 text-[#C82333]" />
+                <span>{currentMap.heading}</span>
+              </div>
             </div>
+
             <a
-              href={BUSINESS_INFO.directionsHref}
+              href={currentMap.directionsHref}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1 text-xs font-semibold text-[#00A8C6] hover:text-[#1A2B5F]"
@@ -415,8 +470,9 @@ export default function ContactSection({ selectedService }) {
 
           {mapLoaded ? (
             <iframe
-              title="Mahalaxmi Enterprises Location Map"
-              src={BUSINESS_INFO.mapEmbedSrc}
+              key={activeLocation}
+              title={currentMap.iframeTitle}
+              src={currentMap.embedSrc}
               className="h-64 w-full border-0 sm:h-72"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -426,18 +482,16 @@ export default function ContactSection({ selectedService }) {
               <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#C82333] shadow-sm ring-1 ring-[#E2E8F0]">
                 <MapPin className="h-6 w-6" />
               </div>
-              <p className="max-w-md text-sm font-semibold text-[#1A2B5F]">
-                Shop No. 2, Gaurav Galaxy, Phase-1, Opp. Amber Plaza Party Hall
+              <p className="max-w-lg text-sm font-semibold text-[#1A2B5F]">
+                {currentMap.line1}
               </p>
-              <p className="mt-1 text-xs text-[#64748B]">
-                Near Vijay Park, Mira Road (E), Thane - 401107
-              </p>
+              <p className="mt-1 text-xs text-[#64748B]">{currentMap.line2}</p>
               <button
                 type="button"
                 onClick={() => setMapLoaded(true)}
                 className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#1A2B5F] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#132048]"
               >
-                Load Interactive Map
+                Load {currentMap.label} Map
               </button>
             </div>
           )}
