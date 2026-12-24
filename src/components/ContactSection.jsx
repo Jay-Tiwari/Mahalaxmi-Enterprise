@@ -6,12 +6,12 @@ import {
   Globe,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
   Send,
   User,
 } from 'lucide-react'
 import Reveal from './Reveal.jsx'
+import WhatsAppIcon from './WhatsAppIcon.jsx'
 import { BUSINESS_INFO, SERVICES } from '../data/business.js'
 
 const SERVICE_OPTIONS = [
@@ -287,7 +287,7 @@ export default function ContactSection({ selectedService }) {
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1FB857]"
                   >
-                    <MessageCircle className="h-4 w-4" />
+                    <WhatsAppIcon className="h-4 w-4" />
                     Send on WhatsApp
                   </a>
                   <a

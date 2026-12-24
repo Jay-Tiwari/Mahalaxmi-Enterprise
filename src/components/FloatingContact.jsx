@@ -1,4 +1,5 @@
-import { MessageCircle, Phone } from 'lucide-react'
+import { Phone } from 'lucide-react'
+import WhatsAppIcon from './WhatsAppIcon.jsx'
 import { BUSINESS_INFO } from '../data/business.js'
 
 export default function FloatingContact() {
@@ -12,7 +13,7 @@ export default function FloatingContact() {
         title="Chat on WhatsApp"
         className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_20px_rgba(37,211,102,0.35)] transition-transform duration-200 hover:scale-105 active:scale-95 sm:h-13 sm:w-13"
       >
-        <MessageCircle className="h-6 w-6" />
+        <WhatsAppIcon className="h-6 w-6" />
       </a>
       <a
         href={BUSINESS_INFO.phones[0].href}
