@@ -1,19 +1,12 @@
-import { motion } from 'framer-motion'
 import { CheckCircle2, MapPin, Phone, UserCheck } from 'lucide-react'
+import Reveal from './Reveal.jsx'
 import { BUSINESS_INFO, WHY_CHOOSE_US } from '../data/business.js'
 
 export default function WhyChooseUsSection() {
   return (
     <section id="why-us" className="border-y border-[#E2E8F0] bg-[#F4F7FA] py-20 lg:py-24">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
-        {/* Left Column: Commitment Card */}
-        <motion.div
-          initial={{ opacity: 0, x: -24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5"
-        >
+        <Reveal direction="left" className="lg:col-span-5">
           <span className="inline-block rounded-full bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#C82333] ring-1 ring-[#E2E8F0]">
             Why Businesses Choose Us
           </span>
@@ -61,25 +54,19 @@ export default function WhyChooseUsSection() {
               </a>
             </div>
           </div>
-        </motion.div>
+        </Reveal>
 
-        {/* Right Column: 4 Key Reasons Grid */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7">
           {WHY_CHOOSE_US.map(({ title, description }, idx) => (
-            <motion.div
-              key={title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
-            >
-              <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F7FA] text-[#00A8C6]">
-                <CheckCircle2 className="h-5 w-5" strokeWidth={2.2} />
+            <Reveal key={title} delay={idx * 60}>
+              <div className="h-full rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F7FA] text-[#00A8C6]">
+                  <CheckCircle2 className="h-5 w-5" strokeWidth={2.2} />
+                </div>
+                <h3 className="text-base font-bold text-[#1A2B5F]">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#475569]">{description}</p>
               </div>
-              <h3 className="text-base font-bold text-[#1A2B5F]">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#475569]">{description}</p>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>

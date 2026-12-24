@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
 import {
   CheckCircle2,
   Clock,
@@ -12,6 +11,7 @@ import {
   Send,
   User,
 } from 'lucide-react'
+import Reveal from './Reveal.jsx'
 import { BUSINESS_INFO, SERVICES } from '../data/business.js'
 
 const SERVICE_OPTIONS = [
@@ -27,6 +27,7 @@ export default function ContactSection({ selectedService }) {
     message: '',
   })
   const [submitted, setSubmitted] = useState(false)
+  const [mapLoaded, setMapLoaded] = useState(false)
 
   useEffect(() => {
     if (selectedService) {
@@ -73,13 +74,7 @@ export default function ContactSection({ selectedService }) {
   return (
     <section id="contact" className="border-t border-[#E2E8F0] bg-white py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mb-14 max-w-2xl text-center"
-        >
+        <Reveal className="mx-auto mb-14 max-w-2xl text-center">
           <span className="inline-block rounded-full bg-[#E6F7FA] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#00A8C6]">
             Contact &amp; Quick Inquiry
           </span>
@@ -90,17 +85,11 @@ export default function ContactSection({ selectedService }) {
             Call us directly, visit our shop near Vijay Park, or send your requirement on WhatsApp
             or email for a prompt response.
           </p>
-        </motion.div>
+        </Reveal>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Business Contact Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col justify-between rounded-2xl bg-[#1A2B5F] p-7 text-white shadow-[0_20px_45px_rgba(26,43,95,0.18)] sm:p-9 lg:col-span-5"
-          >
+          <Reveal className="flex flex-col justify-between rounded-2xl bg-[#1A2B5F] p-7 text-white shadow-[0_20px_45px_rgba(26,43,95,0.18)] sm:p-9 lg:col-span-5">
             <div>
               <div className="mb-6 flex items-center gap-3 border-b border-white/15 pb-5">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-[#00A8C6]">
@@ -115,7 +104,6 @@ export default function ContactSection({ selectedService }) {
               </div>
 
               <div className="space-y-5">
-                {/* Phone Numbers */}
                 <div className="flex items-start gap-3.5">
                   <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#00A8C6]">
                     <Phone className="h-5 w-5" />
@@ -142,7 +130,6 @@ export default function ContactSection({ selectedService }) {
                   </div>
                 </div>
 
-                {/* Email */}
                 <div className="flex items-start gap-3.5">
                   <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#00A8C6]">
                     <Mail className="h-5 w-5" />
@@ -160,7 +147,6 @@ export default function ContactSection({ selectedService }) {
                   </div>
                 </div>
 
-                {/* Website */}
                 <div className="flex items-start gap-3.5">
                   <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#00A8C6]">
                     <Globe className="h-5 w-5" />
@@ -181,7 +167,6 @@ export default function ContactSection({ selectedService }) {
                   </div>
                 </div>
 
-                {/* Address */}
                 <div className="flex items-start gap-3.5">
                   <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#00A8C6]">
                     <MapPin className="h-5 w-5" />
@@ -196,7 +181,6 @@ export default function ContactSection({ selectedService }) {
                   </div>
                 </div>
 
-                {/* Availability & Service Areas */}
                 <div className="flex items-start gap-3.5">
                   <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#00A8C6]">
                     <Clock className="h-5 w-5" />
@@ -234,14 +218,11 @@ export default function ContactSection({ selectedService }) {
                 Get Directions on Google Maps
               </a>
             </div>
-          </motion.div>
+          </Reveal>
 
           {/* Right Column: Request a Callback Form */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          <Reveal
+            delay={80}
             className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7 shadow-sm sm:p-9 lg:col-span-7"
           >
             {submitted ? (
@@ -392,17 +373,11 @@ export default function ContactSection({ selectedService }) {
                 </form>
               </>
             )}
-          </motion.div>
+          </Reveal>
         </div>
 
-        {/* Embedded Google Map */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] shadow-sm"
-        >
+        {/* Click-to-Load Google Map Facade (keeps initial page fast & zero third-party TBT) */}
+        <Reveal className="mt-10 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] px-5 py-3.5">
             <div className="flex items-center gap-2 text-sm font-bold text-[#1A2B5F]">
               <MapPin className="h-4 w-4 text-[#C82333]" />
@@ -418,14 +393,36 @@ export default function ContactSection({ selectedService }) {
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
-          <iframe
-            title="Mahalaxmi Enterprises Location Map"
-            src={BUSINESS_INFO.mapEmbedSrc}
-            className="h-64 w-full border-0 sm:h-72"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        </motion.div>
+
+          {mapLoaded ? (
+            <iframe
+              title="Mahalaxmi Enterprises Location Map"
+              src={BUSINESS_INFO.mapEmbedSrc}
+              className="h-64 w-full border-0 sm:h-72"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          ) : (
+            <div className="flex h-56 flex-col items-center justify-center bg-[radial-gradient(circle_at_center,#E6F7FA_0%,#F4F7FA_70%)] px-6 text-center sm:h-64">
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#C82333] shadow-sm ring-1 ring-[#E2E8F0]">
+                <MapPin className="h-6 w-6" />
+              </div>
+              <p className="max-w-md text-sm font-semibold text-[#1A2B5F]">
+                Shop No. 2, Gaurav Galaxy, Phase-1, Opp. Amber Plaza Party Hall
+              </p>
+              <p className="mt-1 text-xs text-[#64748B]">
+                Near Vijay Park, Mira Road (E), Thane - 401107
+              </p>
+              <button
+                type="button"
+                onClick={() => setMapLoaded(true)}
+                className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#1A2B5F] px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#132048]"
+              >
+                Load Interactive Map
+              </button>
+            </div>
+          )}
+        </Reveal>
       </div>
     </section>
   )

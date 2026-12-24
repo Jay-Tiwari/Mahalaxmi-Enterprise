@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
+import Reveal from './Reveal.jsx'
 import { FAQS } from '../data/business.js'
 
 export default function FaqSection() {
@@ -9,13 +9,7 @@ export default function FaqSection() {
   return (
     <section id="faq" className="border-t border-[#E2E8F0] bg-[#F8FAFC] py-16 lg:py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-10 text-center"
-        >
+        <Reveal className="mb-10 text-center">
           <span className="inline-block rounded-full bg-[#E6F7FA] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#00A8C6]">
             Quick Answers
           </span>
@@ -25,7 +19,7 @@ export default function FaqSection() {
           <p className="mt-2 text-sm text-[#475569] sm:text-base">
             Common questions from local shop owners, offices, and housing societies.
           </p>
-        </motion.div>
+        </Reveal>
 
         <div className="space-y-3">
           {FAQS.map((item, idx) => {
@@ -51,21 +45,17 @@ export default function FaqSection() {
                   />
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <p className="border-t border-[#F1F5F9] px-5 py-4 text-sm leading-relaxed text-[#475569] sm:px-6">
-                        {item.answer}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="border-t border-[#F1F5F9] px-5 py-4 text-sm leading-relaxed text-[#475569] sm:px-6">
+                      {item.answer}
+                    </p>
+                  </div>
+                </div>
               </div>
             )
           })}

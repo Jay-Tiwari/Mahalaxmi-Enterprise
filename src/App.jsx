@@ -1,5 +1,4 @@
 import { useCallback, useState } from 'react'
-import { AnimatePresence, MotionConfig } from 'framer-motion'
 import SplashScreen from './components/SplashScreen.jsx'
 import Navbar from './components/Navbar.jsx'
 import HeroSection from './components/HeroSection.jsx'
@@ -28,26 +27,22 @@ export default function App() {
   }, [])
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-white text-[#334155]">
-        <AnimatePresence>
-          {showSplash && <SplashScreen key="splash" onComplete={handleSplashComplete} />}
-        </AnimatePresence>
+    <div className="min-h-screen bg-white text-[#334155]">
+      {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
 
-        <Navbar />
+      <Navbar />
 
-        <main>
-          <HeroSection />
-          <TrustBar />
-          <SolutionsSection onEnquire={handleEnquire} />
-          <WhyChooseUsSection />
-          <FaqSection />
-          <ContactSection selectedService={selectedService} />
-        </main>
+      <main>
+        <HeroSection />
+        <TrustBar />
+        <SolutionsSection onEnquire={handleEnquire} />
+        <WhyChooseUsSection />
+        <FaqSection />
+        <ContactSection selectedService={selectedService} />
+      </main>
 
-        <Footer />
-        <FloatingContact />
-      </div>
-    </MotionConfig>
+      <Footer />
+      <FloatingContact />
+    </div>
   )
 }

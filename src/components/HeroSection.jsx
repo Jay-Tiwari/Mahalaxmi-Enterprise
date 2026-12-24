@@ -1,8 +1,7 @@
-import { motion } from 'framer-motion'
 import { ArrowRight, MapPin } from 'lucide-react'
-import heroOffice from '../assets/hero-office.jpg'
-import heroCctv from '../assets/hero-cctv.jpg'
-import heroPos from '../assets/hero-pos.jpg'
+import heroOffice from '../assets/hero-office.webp'
+import heroCctv from '../assets/hero-cctv.webp'
+import heroPos from '../assets/hero-pos.webp'
 
 export default function HeroSection() {
   return (
@@ -24,13 +23,8 @@ export default function HeroSection() {
       />
 
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-12">
-        {/* Left Column: Business Copy & CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="space-y-4 sm:space-y-5 lg:col-span-6"
-        >
+        {/* Left Column: Business Copy & CTAs (rendered at full opacity for instant LCP) */}
+        <div className="space-y-4 sm:space-y-5 lg:col-span-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#00A8C6]/30 bg-[#E6F7FA] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#1A2B5F]">
             <MapPin className="h-3.5 w-3.5 text-[#00A8C6]" />
             Mira Road (E) &amp; Thane&apos;s Trusted Partner
@@ -63,15 +57,10 @@ export default function HeroSection() {
               Explore Services
             </a>
           </div>
-        </motion.div>
+        </div>
 
         {/* Right Column: Clean Framed Card Collage */}
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="relative lg:col-span-6 lg:pl-6"
-        >
+        <div className="relative lg:col-span-6 lg:pl-6">
           <div className="relative mx-auto max-w-lg lg:ml-auto lg:mr-0">
             {/* Primary Framed Card: Office Hardware */}
             <div className="animate-float-slow overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_20px_50px_rgba(26,43,95,0.16)]">
@@ -79,6 +68,10 @@ export default function HeroSection() {
                 <img
                   src={heroOffice}
                   alt="Modern office desktop, laptop, and wireless printer setup"
+                  width={960}
+                  height={720}
+                  fetchPriority="high"
+                  decoding="sync"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -99,6 +92,9 @@ export default function HeroSection() {
                   <img
                     src={heroCctv}
                     alt="Commercial CCTV dome and bullet security cameras"
+                    width={520}
+                    height={520}
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -114,6 +110,9 @@ export default function HeroSection() {
                   <img
                     src={heroPos}
                     alt="Modern retail shop POS billing terminal and barcode scanner"
+                    width={520}
+                    height={520}
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -124,7 +123,7 @@ export default function HeroSection() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )
