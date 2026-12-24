@@ -36,25 +36,57 @@ export default function ContactSection({ selectedService }) {
     }
   }, [selectedService])
 
-  const buildInquiryText = () => {
-    const lines = [
+  const buildWhatsAppMessage = () => {
+    const name = formData.name.trim()
+    const phone = formData.phone.trim()
+    const extra = formData.message.trim()
+    const servicePhrase =
+      formData.service === 'General Inquiry / Bulk Order'
+        ? 'a general inquiry / bulk order'
+        : formData.service
+
+    const parts = [
       'Hello Mahalaxmi Enterprises,',
-      `Name: ${formData.name}`,
-      `Phone: ${formData.phone}`,
-      `Service Needed: ${formData.service}`,
+      `My name is ${name}. I am reaching out regarding ${servicePhrase}.`,
     ]
-    if (formData.message.trim()) {
-      lines.push(`Message: ${formData.message.trim()}`)
+    if (extra) {
+      parts.push(extra)
     }
-    return lines.join('\n')
+    parts.push(
+      `Please call me back on ${phone} to discuss the details and pricing. Thank you!`,
+    )
+    return parts.join('\n\n')
+  }
+
+  const buildEmailBody = () => {
+    const name = formData.name.trim()
+    const phone = formData.phone.trim()
+    const extra = formData.message.trim()
+    const servicePhrase =
+      formData.service === 'General Inquiry / Bulk Order'
+        ? 'a general inquiry / bulk order'
+        : `your ${formData.service}`
+
+    const parts = [
+      `Hello ${BUSINESS_INFO.owner} / Mahalaxmi Enterprises Team,`,
+      `My name is ${name}, and I am interested in ${servicePhrase}.`,
+    ]
+    if (extra) {
+      parts.push(extra)
+    }
+    parts.push(
+      `Could you please call me back at ${phone} or reply to this email with the details and pricing?`,
+      `Thank you,\n${name}\n${phone}`,
+    )
+    return parts.join('\n\n')
   }
 
   const whatsappInquiryHref = `https://wa.me/919757236691?text=${encodeURIComponent(
-    buildInquiryText(),
+    buildWhatsAppMessage(),
   )}`
   const mailtoInquiryHref = `mailto:${BUSINESS_INFO.email}?subject=${encodeURIComponent(
-    `Callback Request: ${formData.service}`,
-  )}&body=${encodeURIComponent(buildInquiryText())}`
+    `Inquiry for ${formData.service} - ${formData.name.trim()}`,
+  )}&body=${encodeURIComponent(buildEmailBody())}`
 
   const handleSubmit = (e) => {
     e.preventDefault()
