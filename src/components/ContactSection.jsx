@@ -205,11 +205,34 @@ export default function ContactSection({ selectedService }) {
                   </div>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.1em] text-slate-300">
-                      Shop Address
+                      Office Address
                     </p>
                     <p className="mt-1 text-sm leading-relaxed text-slate-100">
                       {BUSINESS_INFO.address}
                     </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#00A8C6]">
+                    <MapPin className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.1em] text-slate-300">
+                      Godown Address
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-100">
+                      {BUSINESS_INFO.godownAddress}
+                    </p>
+                    <a
+                      href={BUSINESS_INFO.godownDirectionsHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-[#7DDCEB] hover:text-white"
+                    >
+                      Get Godown Directions
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
                   </div>
                 </div>
 

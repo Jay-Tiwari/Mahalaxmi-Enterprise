@@ -93,7 +93,10 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-6 text-center text-xs text-slate-300 sm:flex-row sm:text-left">
           <p>&copy; {new Date().getFullYear()} Mahalaxmi Enterprises. All rights reserved.</p>
-          <p>Shop No. 2, Gaurav Galaxy, Phase-1, Mira Road (E), Thane - 401107</p>
+          <p>
+            Office: Gaurav Galaxy, Phase-1 &nbsp;|&nbsp; Godown: Penkar Pada, Mira Road (E), Thane
+            - 401107
+          </p>
         </div>
       </div>
     </footer>
