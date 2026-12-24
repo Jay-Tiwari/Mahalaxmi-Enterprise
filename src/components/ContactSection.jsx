@@ -36,57 +36,21 @@ export default function ContactSection({ selectedService }) {
     }
   }, [selectedService])
 
-  const buildWhatsAppMessage = () => {
+  const buildInquiryMessage = () => {
     const name = formData.name.trim()
     const phone = formData.phone.trim()
+    const service = formData.service
     const extra = formData.message.trim()
-    const servicePhrase =
-      formData.service === 'General Inquiry / Bulk Order'
-        ? 'a general inquiry / bulk order'
-        : formData.service
-
-    const parts = [
-      'Hello Mahalaxmi Enterprises,',
-      `My name is ${name}. I am reaching out regarding ${servicePhrase}.`,
-    ]
-    if (extra) {
-      parts.push(extra)
-    }
-    parts.push(
-      `Please call me back on ${phone} to discuss the details and pricing. Thank you!`,
-    )
-    return parts.join('\n\n')
-  }
-
-  const buildEmailBody = () => {
-    const name = formData.name.trim()
-    const phone = formData.phone.trim()
-    const extra = formData.message.trim()
-    const servicePhrase =
-      formData.service === 'General Inquiry / Bulk Order'
-        ? 'a general inquiry / bulk order'
-        : `your ${formData.service}`
-
-    const parts = [
-      `Hello ${BUSINESS_INFO.owner} / Mahalaxmi Enterprises Team,`,
-      `My name is ${name}, and I am interested in ${servicePhrase}.`,
-    ]
-    if (extra) {
-      parts.push(extra)
-    }
-    parts.push(
-      `Could you please call me back at ${phone} or reply to this email with the details and pricing?`,
-      `Thank you,\n${name}\n${phone}`,
-    )
-    return parts.join('\n\n')
+    const base = `Hello Mahalaxmi Enterprises, I am ${name} (${phone}) and I needed service for ${service}.`
+    return extra ? `${base} ${extra}` : base
   }
 
   const whatsappInquiryHref = `https://wa.me/919757236691?text=${encodeURIComponent(
-    buildWhatsAppMessage(),
+    buildInquiryMessage(),
   )}`
   const mailtoInquiryHref = `mailto:${BUSINESS_INFO.email}?subject=${encodeURIComponent(
-    `Inquiry for ${formData.service} - ${formData.name.trim()}`,
-  )}&body=${encodeURIComponent(buildEmailBody())}`
+    `Service Inquiry: ${formData.service} - ${formData.name.trim()}`,
+  )}&body=${encodeURIComponent(buildInquiryMessage())}`
 
   const handleSubmit = (e) => {
     e.preventDefault()
