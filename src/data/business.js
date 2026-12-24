@@ -26,12 +26,11 @@ export const BUSINESS_INFO = {
     'Shop No. 2, Gaurav Galaxy, Phase-1, Opp. Amber Plaza Party Hall, Near Vijay Park, Mira Road (E), Thane - 401107.',
   godownAddress:
     'Gala No. 1, Ankush Bungalow, Bhalchandra Patil Chawl, Vartak Galli, Penkar Pada, Opp. Shrushti Gate, Mira Road (E), Thane - 401107.',
-  directionsHref:
-    'https://www.google.com/maps/search/?api=1&query=Gaurav+Galaxy+Phase+1+Opp+Amber+Plaza+Party+Hall+Near+Vijay+Park+Mira+Road+East+Thane+401107',
+  directionsHref: 'https://maps.app.goo.gl/oC2C8Nmxzkektdc16',
   godownDirectionsHref:
     'https://www.google.com/maps/search/?api=1&query=Ankush+Bungalow+Bhalchandra+Patil+Chawl+Vartak+Galli+Penkar+Pada+Opp+Shrushti+Gate+Mira+Road+East+Thane+401107',
   mapEmbedSrc:
-    'https://maps.google.com/maps?q=Gaurav+Galaxy+Phase+1+Opp+Amber+Plaza+Party+Hall+Mira+Road+East+Thane+401107&t=&z=16&ie=UTF8&iwloc=&output=embed',
+    'https://maps.google.com/maps?q=19.2775406,72.8727786&t=&z=17&ie=UTF8&iwloc=&output=embed',
   godownMapEmbedSrc:
     'https://maps.google.com/maps?q=Ankush+Bungalow+Bhalchandra+Patil+Chawl+Vartak+Galli+Penkar+Pada+Opp+Shrushti+Gate+Mira+Road+East+Thane+401107&t=&z=16&ie=UTF8&iwloc=&output=embed',
   timings: {
