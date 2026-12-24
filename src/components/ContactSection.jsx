@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   CheckCircle2,
+  Clock,
   ExternalLink,
   Globe,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   Send,
   User,
@@ -33,6 +35,26 @@ export default function ContactSection({ selectedService }) {
     }
   }, [selectedService])
 
+  const buildInquiryText = () => {
+    const lines = [
+      'Hello Mahalaxmi Enterprises,',
+      `Name: ${formData.name}`,
+      `Phone: ${formData.phone}`,
+      `Service Needed: ${formData.service}`,
+    ]
+    if (formData.message.trim()) {
+      lines.push(`Message: ${formData.message.trim()}`)
+    }
+    return lines.join('\n')
+  }
+
+  const whatsappInquiryHref = `https://wa.me/919757236691?text=${encodeURIComponent(
+    buildInquiryText(),
+  )}`
+  const mailtoInquiryHref = `mailto:${BUSINESS_INFO.email}?subject=${encodeURIComponent(
+    `Callback Request: ${formData.service}`,
+  )}&body=${encodeURIComponent(buildInquiryText())}`
+
   const handleSubmit = (e) => {
     e.preventDefault()
     setSubmitted(true)
@@ -49,7 +71,7 @@ export default function ContactSection({ selectedService }) {
   }
 
   return (
-    <section id="contact" className="bg-white py-20 lg:py-24">
+    <section id="contact" className="border-t border-[#E2E8F0] bg-white py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -65,8 +87,8 @@ export default function ContactSection({ selectedService }) {
             Let&apos;s Discuss Your Requirement
           </h2>
           <p className="mt-3 text-base text-[#334155]">
-            Call us directly, visit our shop near Vijay Park, or request a callback and we&apos;ll
-            get back to you promptly.
+            Call us directly, visit our shop near Vijay Park, or send your requirement on WhatsApp
+            or email for a prompt response.
           </p>
         </motion.div>
 
@@ -173,6 +195,31 @@ export default function ContactSection({ selectedService }) {
                     </p>
                   </div>
                 </div>
+
+                {/* Availability & Service Areas */}
+                <div className="flex items-start gap-3.5">
+                  <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#00A8C6]">
+                    <Clock className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.1em] text-slate-300">
+                      Support &amp; Service Areas
+                    </p>
+                    <p className="mt-1 text-xs text-slate-200">
+                      Call to confirm shop timings · On-site visits available
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {BUSINESS_INFO.serviceAreas.map((area) => (
+                        <span
+                          key={area}
+                          className="rounded-full bg-white/10 px-2.5 py-0.5 text-[0.7rem] font-medium text-[#E6F7FA]"
+                        >
+                          {area}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -203,28 +250,36 @@ export default function ContactSection({ selectedService }) {
                   <CheckCircle2 className="h-9 w-9" />
                 </div>
                 <h3 className="text-2xl font-extrabold text-[#1A2B5F]">
-                  Thank You, {formData.name || 'Friend'}!
+                  Ready to Send, {formData.name || 'Friend'}!
                 </h3>
                 <p className="mt-3 max-w-md text-sm leading-relaxed text-[#475569] sm:text-base">
-                  We have received your callback request for{' '}
-                  <span className="font-semibold text-[#1A2B5F]">{formData.service}</span>. Our
-                  team will reach out to <span className="font-semibold">{formData.phone}</span>{' '}
-                  shortly.
+                  Choose WhatsApp or Email below to send your pre-filled inquiry for{' '}
+                  <span className="font-semibold text-[#1A2B5F]">{formData.service}</span> directly
+                  to Mahalaxmi Enterprises.
                 </p>
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                   <a
-                    href={BUSINESS_INFO.phones[0].href}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#C82333] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#A71D2A]"
+                    href={whatsappInquiryHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1FB857]"
                   >
-                    <Phone className="h-4 w-4" />
-                    Call Now: {BUSINESS_INFO.phones[0].display}
+                    <MessageCircle className="h-4 w-4" />
+                    Send on WhatsApp
+                  </a>
+                  <a
+                    href={mailtoInquiryHref}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#1A2B5F] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#132048]"
+                  >
+                    <Mail className="h-4 w-4" />
+                    Send via Email
                   </a>
                   <button
                     type="button"
                     onClick={handleReset}
                     className="cursor-pointer rounded-full border border-[#CBD5E1] bg-white px-6 py-2.5 text-sm font-semibold text-[#1A2B5F] transition-colors hover:bg-[#F4F7FA]"
                   >
-                    Send Another Inquiry
+                    Edit Inquiry
                   </button>
                 </div>
               </div>
@@ -232,8 +287,14 @@ export default function ContactSection({ selectedService }) {
               <>
                 <h3 className="text-2xl font-bold text-[#1A2B5F]">Request a Callback</h3>
                 <p className="mt-1.5 text-sm text-[#475569]">
-                  Share a few details and we&apos;ll call you back with the best options and
-                  pricing.
+                  Fill in your details below and send directly via WhatsApp or email—or call us on{' '}
+                  <a
+                    href={BUSINESS_INFO.phones[0].href}
+                    className="font-semibold text-[#1A2B5F] underline decoration-[#00A8C6] underline-offset-2 hover:text-[#C82333]"
+                  >
+                    {BUSINESS_INFO.phones[0].display}
+                  </a>
+                  .
                 </p>
 
                 <form onSubmit={handleSubmit} className="mt-7 space-y-5">
@@ -326,13 +387,45 @@ export default function ContactSection({ selectedService }) {
                     className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#C82333] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_18px_rgba(200,35,51,0.2)] transition-all duration-200 hover:bg-[#A71D2A] hover:shadow-[0_10px_22px_rgba(200,35,51,0.28)] active:scale-[0.99]"
                   >
                     <Send className="h-4 w-4" />
-                    Request Callback
+                    Continue to Send Inquiry
                   </button>
                 </form>
               </>
             )}
           </motion.div>
         </div>
+
+        {/* Embedded Google Map */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] shadow-sm"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] px-5 py-3.5">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#1A2B5F]">
+              <MapPin className="h-4 w-4 text-[#C82333]" />
+              Find Us at Gaurav Galaxy, Phase-1, Mira Road (E)
+            </div>
+            <a
+              href={BUSINESS_INFO.directionsHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#00A8C6] hover:text-[#1A2B5F]"
+            >
+              Open in Google Maps
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+          <iframe
+            title="Mahalaxmi Enterprises Location Map"
+            src={BUSINESS_INFO.mapEmbedSrc}
+            className="h-64 w-full border-0 sm:h-72"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </motion.div>
       </div>
     </section>
   )

@@ -26,7 +26,33 @@ export const BUSINESS_INFO = {
     'Shop No. 2, Gaurav Galaxy, Phase-1, Opp. Amber Plaza Party Hall, Near Vijay Park, Mira Road (E), Thane - 401107.',
   directionsHref:
     'https://www.google.com/maps/search/?api=1&query=Gaurav+Galaxy+Phase+1+Opp+Amber+Plaza+Party+Hall+Near+Vijay+Park+Mira+Road+East+Thane+401107',
+  mapEmbedSrc:
+    'https://maps.google.com/maps?q=Gaurav+Galaxy+Phase+1+Opp+Amber+Plaza+Party+Hall+Mira+Road+East+Thane+401107&t=&z=16&ie=UTF8&iwloc=&output=embed',
+  serviceAreas: ['Mira Road', 'Bhayandar', 'Dahisar', 'Kashimira', 'Thane'],
 }
+
+export const FAQS = [
+  {
+    question: 'Do you provide on-site repair and installation support?',
+    answer:
+      'Yes. We offer doorstep inspection, installation, and troubleshooting for computers, laptops, printers, POS systems, and CCTV cameras across Mira Road, Bhayandar, Dahisar, Kashimira, and Thane.',
+  },
+  {
+    question: 'What is covered under an Annual Maintenance Contract (AMC)?',
+    answer:
+      'Our AMC plans are tailored for shops, offices, and societies—covering preventive checkups, software/hardware troubleshooting, printer upkeep, CCTV health checks, and priority local support to minimize downtime.',
+  },
+  {
+    question: 'Can you set up CCTV for housing societies and retail shops?',
+    answer:
+      'Absolutely. We handle HD & IP camera installations, DVR/NVR recording, remote mobile viewing setup, biometric access control, and video door phones with neat, reliable cabling.',
+  },
+  {
+    question: 'Do you help configure POS billing systems and barcode printers?',
+    answer:
+      'Yes. We supply touch POS systems, wired/wireless barcode scanners, and thermal/label printers—and assist with initial setup and a simple staff walkthrough so your billing counter runs smoothly from day one.',
+  },
+]
 
 export const TRUST_BADGES = [
   {
