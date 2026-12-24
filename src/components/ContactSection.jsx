@@ -1,0 +1,339 @@
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+import {
+  CheckCircle2,
+  ExternalLink,
+  Globe,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+  User,
+} from 'lucide-react'
+import { BUSINESS_INFO, SERVICES } from '../data/business.js'
+
+const SERVICE_OPTIONS = [
+  ...SERVICES.map((s) => s.category),
+  'General Inquiry / Bulk Order',
+]
+
+export default function ContactSection({ selectedService }) {
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    service: SERVICE_OPTIONS[0],
+    message: '',
+  })
+  const [submitted, setSubmitted] = useState(false)
+
+  useEffect(() => {
+    if (selectedService) {
+      setFormData((prev) => ({ ...prev, service: selectedService }))
+      setSubmitted(false)
+    }
+  }, [selectedService])
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    setSubmitted(true)
+  }
+
+  const handleReset = () => {
+    setFormData({
+      name: '',
+      phone: '',
+      service: SERVICE_OPTIONS[0],
+      message: '',
+    })
+    setSubmitted(false)
+  }
+
+  return (
+    <section id="contact" className="bg-white py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mb-14 max-w-2xl text-center"
+        >
+          <span className="inline-block rounded-full bg-[#E6F7FA] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-[#00A8C6]">
+            Contact &amp; Quick Inquiry
+          </span>
+          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#1A2B5F] sm:text-4xl">
+            Let&apos;s Discuss Your Requirement
+          </h2>
+          <p className="mt-3 text-base text-[#334155]">
+            Call us directly, visit our shop near Vijay Park, or request a callback and we&apos;ll
+            get back to you promptly.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left Column: Business Contact Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col justify-between rounded-2xl bg-[#1A2B5F] p-7 text-white shadow-[0_20px_45px_rgba(26,43,95,0.18)] sm:p-9 lg:col-span-5"
+          >
+            <div>
+              <div className="mb-6 flex items-center gap-3 border-b border-white/15 pb-5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-[#00A8C6]">
+                  <User className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#7DDCEB]">
+                    Contact Person
+                  </p>
+                  <p className="text-lg font-bold text-white">{BUSINESS_INFO.owner}</p>
+                </div>
+              </div>
+
+              <div className="space-y-5">
+                {/* Phone Numbers */}
+                <div className="flex items-start gap-3.5">
+                  <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#00A8C6]">
+                    <Phone className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.1em] text-slate-300">
+                      Phone Numbers
+                    </p>
+                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-base font-bold">
+                      <a
+                        href={BUSINESS_INFO.phones[0].href}
+                        className="text-white transition-colors hover:text-[#7DDCEB]"
+                      >
+                        {BUSINESS_INFO.phones[0].display}
+                      </a>
+                      <span className="text-white/40">|</span>
+                      <a
+                        href={BUSINESS_INFO.phones[1].href}
+                        className="text-white transition-colors hover:text-[#7DDCEB]"
+                      >
+                        {BUSINESS_INFO.phones[1].display}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Email */}
+                <div className="flex items-start gap-3.5">
+                  <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#00A8C6]">
+                    <Mail className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.1em] text-slate-300">
+                      Email
+                    </p>
+                    <a
+                      href={`mailto:${BUSINESS_INFO.email}`}
+                      className="mt-1 block break-all text-sm font-semibold text-white transition-colors hover:text-[#7DDCEB] sm:text-base"
+                    >
+                      {BUSINESS_INFO.email}
+                    </a>
+                  </div>
+                </div>
+
+                {/* Website */}
+                <div className="flex items-start gap-3.5">
+                  <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#00A8C6]">
+                    <Globe className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.1em] text-slate-300">
+                      Website
+                    </p>
+                    <a
+                      href={BUSINESS_INFO.websiteHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors hover:text-[#7DDCEB] sm:text-base"
+                    >
+                      {BUSINESS_INFO.website}
+                      <ExternalLink className="h-3.5 w-3.5 text-[#00A8C6]" />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Address */}
+                <div className="flex items-start gap-3.5">
+                  <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#00A8C6]">
+                    <MapPin className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.1em] text-slate-300">
+                      Shop Address
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-100">
+                      {BUSINESS_INFO.address}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 border-t border-white/15 pt-6">
+              <a
+                href={BUSINESS_INFO.directionsHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C82333] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#A71D2A] active:scale-[0.98]"
+              >
+                <MapPin className="h-4 w-4" />
+                Get Directions on Google Maps
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Right Column: Request a Callback Form */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7 shadow-sm sm:p-9 lg:col-span-7"
+          >
+            {submitted ? (
+              <div className="flex h-full min-h-[360px] flex-col items-center justify-center text-center">
+                <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#E6F7FA] text-[#00A8C6]">
+                  <CheckCircle2 className="h-9 w-9" />
+                </div>
+                <h3 className="text-2xl font-extrabold text-[#1A2B5F]">
+                  Thank You, {formData.name || 'Friend'}!
+                </h3>
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-[#475569] sm:text-base">
+                  We have received your callback request for{' '}
+                  <span className="font-semibold text-[#1A2B5F]">{formData.service}</span>. Our
+                  team will reach out to <span className="font-semibold">{formData.phone}</span>{' '}
+                  shortly.
+                </p>
+                <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={BUSINESS_INFO.phones[0].href}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#C82333] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#A71D2A]"
+                  >
+                    <Phone className="h-4 w-4" />
+                    Call Now: {BUSINESS_INFO.phones[0].display}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="cursor-pointer rounded-full border border-[#CBD5E1] bg-white px-6 py-2.5 text-sm font-semibold text-[#1A2B5F] transition-colors hover:bg-[#F4F7FA]"
+                  >
+                    Send Another Inquiry
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <h3 className="text-2xl font-bold text-[#1A2B5F]">Request a Callback</h3>
+                <p className="mt-1.5 text-sm text-[#475569]">
+                  Share a few details and we&apos;ll call you back with the best options and
+                  pricing.
+                </p>
+
+                <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="mb-1.5 block text-sm font-semibold text-[#1A2B5F]"
+                      >
+                        Your Name *
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        required
+                        placeholder="e.g., Rajesh Sharma"
+                        value={formData.name}
+                        onChange={(e) =>
+                          setFormData((prev) => ({ ...prev, name: e.target.value }))
+                        }
+                        className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#1E293B] outline-none transition-all focus:border-[#00A8C6] focus:ring-3 focus:ring-[#00A8C6]/15"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-phone"
+                        className="mb-1.5 block text-sm font-semibold text-[#1A2B5F]"
+                      >
+                        Phone Number *
+                      </label>
+                      <input
+                        id="contact-phone"
+                        type="tel"
+                        required
+                        placeholder="e.g., 98XXXXXXXX"
+                        value={formData.phone}
+                        onChange={(e) =>
+                          setFormData((prev) => ({ ...prev, phone: e.target.value }))
+                        }
+                        className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#1E293B] outline-none transition-all focus:border-[#00A8C6] focus:ring-3 focus:ring-[#00A8C6]/15"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-service"
+                      className="mb-1.5 block text-sm font-semibold text-[#1A2B5F]"
+                    >
+                      Service Needed
+                    </label>
+                    <select
+                      id="contact-service"
+                      value={formData.service}
+                      onChange={(e) =>
+                        setFormData((prev) => ({ ...prev, service: e.target.value }))
+                      }
+                      className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#1E293B] outline-none transition-all focus:border-[#00A8C6] focus:ring-3 focus:ring-[#00A8C6]/15"
+                    >
+                      {SERVICE_OPTIONS.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="mb-1.5 block text-sm font-semibold text-[#1A2B5F]"
+                    >
+                      Brief Message
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={4}
+                      placeholder="Tell us about your shop/office requirement (number of cameras, computers, printer model, AMC, etc.)"
+                      value={formData.message}
+                      onChange={(e) =>
+                        setFormData((prev) => ({ ...prev, message: e.target.value }))
+                      }
+                      className="w-full resize-none rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#1E293B] outline-none transition-all focus:border-[#00A8C6] focus:ring-3 focus:ring-[#00A8C6]/15"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#C82333] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_18px_rgba(200,35,51,0.2)] transition-all duration-200 hover:bg-[#A71D2A] hover:shadow-[0_10px_22px_rgba(200,35,51,0.28)] active:scale-[0.99]"
+                  >
+                    <Send className="h-4 w-4" />
+                    Request Callback
+                  </button>
+                </form>
+              </>
+            )}
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #1A2B5F;
+  --navy-dark: #132048;
+  --red: #C82333;
+  --red-hover: #A71D2A;
+  --cyan: #00A8C6;
+  --cyan-light: #E6F7FA;
+  --surface: #F4F7FA;
+  --surface-alt: #F8FAFC;
+  --body-text: #334155;
+  --muted-text: #64748B;
+  --border: #E2E8F0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #FFFFFF;
+    color: var(--body-text);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--navy);
+  }
+}
+
+.hero-diagonal-bg {
+  background: linear-gradient(135deg, rgba(0, 168, 198, 0.14) 0%, rgba(26, 43, 95, 0.96) 100%);
+  clip-path: polygon(22% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.hero-diagonal-accent {
+  background: linear-gradient(180deg, #00A8C6 0%, #1A2B5F 100%);
+  clip-path: polygon(21% 0%, 23% 0%, 1% 100%, -1% 100%);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes floatSlowDelayed {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatSlowDelayed 7s ease-in-out 1s infinite;
+}
