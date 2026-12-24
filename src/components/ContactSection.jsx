@@ -265,7 +265,7 @@ export default function ContactSection({ selectedService }) {
           {/* Right Column: Request a Callback Form */}
           <Reveal
             delay={80}
-            className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7 shadow-sm sm:p-9 lg:col-span-7"
+            className="flex h-full flex-col rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7 shadow-sm sm:p-9 lg:col-span-7"
           >
             {submitted ? (
               <div className="flex h-full min-h-[360px] flex-col items-center justify-center text-center">
@@ -320,7 +320,7 @@ export default function ContactSection({ selectedService }) {
                   .
                 </p>
 
-                <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+                <form onSubmit={handleSubmit} className="mt-7 flex flex-1 flex-col gap-5">
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label
@@ -386,7 +386,7 @@ export default function ContactSection({ selectedService }) {
                     </select>
                   </div>
 
-                  <div>
+                  <div className="flex flex-1 flex-col">
                     <label
                       htmlFor="contact-message"
                       className="mb-1.5 block text-sm font-semibold text-[#1A2B5F]"
@@ -395,13 +395,13 @@ export default function ContactSection({ selectedService }) {
                     </label>
                     <textarea
                       id="contact-message"
-                      rows={4}
+                      rows={5}
                       placeholder="Tell us about your shop/office requirement (number of cameras, computers, printer model, AMC, etc.)"
                       value={formData.message}
                       onChange={(e) =>
                         setFormData((prev) => ({ ...prev, message: e.target.value }))
                       }
-                      className="w-full resize-none rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#1E293B] outline-none transition-all focus:border-[#00A8C6] focus:ring-3 focus:ring-[#00A8C6]/15"
+                      className="min-h-[140px] w-full flex-1 resize-none rounded-xl border border-[#CBD5E1] bg-white px-4 py-3 text-sm text-[#1E293B] outline-none transition-all focus:border-[#00A8C6] focus:ring-3 focus:ring-[#00A8C6]/15"
                     />
                   </div>
 
@@ -413,6 +413,34 @@ export default function ContactSection({ selectedService }) {
                     Continue to Send Inquiry
                   </button>
                 </form>
+
+                {/* Balanced Footer Strip Inside Form Card */}
+                <div className="mt-6 grid grid-cols-1 gap-3 border-t border-[#E2E8F0] pt-5 sm:grid-cols-3">
+                  <div className="rounded-xl bg-white px-3.5 py-2.5 ring-1 ring-[#E2E8F0]">
+                    <p className="text-[0.7rem] font-bold uppercase tracking-[0.08em] text-[#00A8C6]">
+                      Step 1
+                    </p>
+                    <p className="mt-0.5 text-xs font-semibold text-[#1A2B5F]">
+                      Fill your details
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-white px-3.5 py-2.5 ring-1 ring-[#E2E8F0]">
+                    <p className="text-[0.7rem] font-bold uppercase tracking-[0.08em] text-[#00A8C6]">
+                      Step 2
+                    </p>
+                    <p className="mt-0.5 text-xs font-semibold text-[#1A2B5F]">
+                      Send via WhatsApp / Email
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-white px-3.5 py-2.5 ring-1 ring-[#E2E8F0]">
+                    <p className="text-[0.7rem] font-bold uppercase tracking-[0.08em] text-[#00A8C6]">
+                      Step 3
+                    </p>
+                    <p className="mt-0.5 text-xs font-semibold text-[#1A2B5F]">
+                      Get prompt callback &amp; quote
+                    </p>
+                  </div>
+                </div>
               </>
             )}
           </Reveal>
