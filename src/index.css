@@ -55,12 +55,36 @@
 
 .animate-float-slow {
   animation: floatSlow 6s ease-in-out infinite;
-  will-change: transform;
 }
 
 .animate-float-delayed {
   animation: floatSlow 7s ease-in-out 1s infinite;
-  will-change: transform;
+}
+
+/* Pure CSS Splash Screen auto-exit (zero JS timers / re-renders) */
+@keyframes splashExit {
+  0%, 60% {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  99% {
+    transform: translateY(-100%);
+    opacity: 0.92;
+    visibility: visible;
+    pointer-events: none;
+  }
+  100% {
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.splash-screen {
+  animation: splashExit 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Splash Screen CSS Animations (zero JS animation overhead) */
@@ -152,5 +176,9 @@
     opacity: 1 !important;
     transform: none !important;
     stroke-dashoffset: 0 !important;
+  }
+
+  .splash-screen {
+    display: none !important;
   }
 }

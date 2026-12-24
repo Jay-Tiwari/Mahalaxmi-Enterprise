@@ -1,28 +1,14 @@
-import { useEffect, useState } from 'react'
 import MELogo from './MELogo.jsx'
 
-export default function SplashScreen({ onComplete }) {
-  const [exiting, setExiting] = useState(false)
-
-  useEffect(() => {
-    const exitTimer = setTimeout(() => setExiting(true), 850)
-    const doneTimer = setTimeout(() => onComplete(), 1350)
-    return () => {
-      clearTimeout(exitTimer)
-      clearTimeout(doneTimer)
-    }
-  }, [onComplete])
-
+export default function SplashScreen() {
   return (
     <div
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        exiting ? 'pointer-events-none -translate-y-full opacity-95' : 'translate-y-0 opacity-100'
-      }`}
-      aria-label="Loading Mahalaxmi Enterprises"
+      className="splash-screen fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white"
+      aria-hidden="true"
     >
       <div className="absolute left-0 right-0 top-0 h-1 bg-gradient-to-r from-[#1A2B5F] via-[#00A8C6] to-[#C82333]" />
 
-      <div className="splash-emblem-in mb-5 flex items-center justify-center rounded-full p-2 shadow-[0_12px_36px_rgba(26,43,95,0.08)]">
+      <div className="splash-emblem-in mb-5 flex items-center justify-center rounded-full p-2">
         <MELogo size={92} animated />
       </div>
 
